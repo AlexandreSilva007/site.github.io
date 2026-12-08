@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>.body{
+        background-image: linear-gradient(direção, cor1, cor2, ...);
+        background-image: linear-gradient(to left, orange,  red 80%);
+}
+    }
+    </style>
+    <script>
+        let contador = 0;
+        function teste(){
+           const login =  document.getElementById('login');
+           const pass = document.getElementById('pass');
+
+           if ( login.value == 'aluno' &&  pass.value == 'ifms2025'){
+                alert('correto');
+           }
+           else{
+                contador++;
+                const span = document.getElementById('info');
+                span.innerHTML = contador + ' tentativas';
+           }
+        }
+
+        function saiu(){
+            const login =  document.getElementById('login');
+            if(login.value == ''){
+                login.style.backgroundColor = 'orange';
+            }
+            else{
+                login.style.backgroundColor = '';
+            }
+        }
+    </script>
+</head>
+<body>
+    
+<input onblur="saiu()" id="login" type = "text" placeholder = " Login " maxlength = "20" >
+
+<input id="pass" type = "password" placeholder = " Senha " maxlength = "20" >
+<span id = "info" >0 Tentativas </span>
+<input type = "button" value = "Entrar" onclick="teste()" >
+
+
+</body>
+</html>
